@@ -1,0 +1,49 @@
+==============================================================
+                 STUDENT PERFORMANCE REPORT
+==============================================================
+
+NOTE: This report uses a SYNTHETIC dataset generated from an additive linear
+formula with random noise and [0, 100] clipping. Patterns below reflect the
+simulated data-generating rules, not empirical school records.
+
+DATASET OVERVIEW
+   • Total students analyzed: 1000
+   • Columns (incl. engineered): 10
+   • Score range: 0 to 100 across Math, Reading, and Writing
+
+KEY FINDING 1 — Study Time
+   • Correlation between study hours and average score: r = 0.809
+   • 16-20+ hrs: avg 81.9 vs 1-5 hrs: avg 52.9
+   • Difference: 29.0 points
+
+KEY FINDING 2 — Gender Comparison
+   • Math:    Male 69.5 vs Female 65.2
+   • Reading: Female 70.5 vs Male 64.3
+   • Writing: Female 71.8 vs Male 63.3
+
+KEY FINDING 3 — Parental Education
+   • Master's Degree: avg 75.4
+   • Some High School: avg 62.5
+   • Gap: 12.9 points
+
+KEY FINDING 4 — Test Preparation
+   • Completion rate: 36.7% of students
+   • Average score: Completed 71.6 vs None 65.1
+
+KEY FINDING 5 — Lunch Type (Socioeconomic Proxy)
+   • Standard lunch: avg 70.2
+   • Free/reduced lunch: avg 62.6
+
+ML MODEL RESULTS (Linear Regression — Ordinal + Binary Encoding)
+   • Train R²: 0.896 | Train MAE: 3.56 pts
+   • Test  R²: 0.885 (88.5% variance explained) | Test MAE: 3.49 pts
+   • 5-Fold CV R²: 0.892 (± 0.009), CV MAE: 3.57 pts
+   • Top predictor (by standardized coef.): Study Hours / Week
+   • Coefficients (raw | standardized pts per 1 SD):
+     - Gender (Male = 1)             -4.15  |   -2.07
+     - Parental Education (0–5)      +2.74  |   +4.03
+     - Lunch (Standard = 1)          +7.54  |   +3.63
+     - Test Prep (Completed = 1)     +7.44  |   +3.59
+     - Study Hours / Week            +1.97  |  +11.34
+
+==============================================================
